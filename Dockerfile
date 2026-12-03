@@ -39,7 +39,12 @@ ARG COMMIT_TAG
 ENV NODE_ENV=production
 ENV COMMIT_TAG=${COMMIT_TAG}
 
-RUN apk add --no-cache tzdata
+# Seerr starts with node directly, so the image's bundled npm, npx, corepack
+# and yarn are unused; removing them drops their vulnerable bundled packages.
+RUN apk upgrade --no-cache && apk add --no-cache tzdata \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+    /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
 
 USER node:node
 
@@ -55,4 +60,4 @@ RUN touch config/DOCKER && \
 
 EXPOSE 5055
 
-CMD [ "npm", "start" ]
+CMD [ "node", "dist/index.js" ]
