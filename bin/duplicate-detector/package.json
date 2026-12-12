@@ -17,7 +17,7 @@
   "pnpm": {
     "overrides": {
       "@protobufjs/utf8@1.1.0": "1.1.1",
-      "protobufjs@7.5.4": "7.6.5",
+      "protobufjs@7.5.4": "7.6.6",
       "sharp@0.34.5": "0.35.5",
       "tar@7.5.7": "8.0.2"
     }
