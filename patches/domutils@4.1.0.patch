@@ -1,0 +1,12 @@
+diff --git a/dist/index.js b/dist/index.js
+index 6ad123e0a01223041414bdc70c94fc6e0815e1c2..aeed8147dbc3a92477ddee136b56b8f596ce3cbe 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1,6 +1,7 @@
+ export * from "./feeds.js";
+ export * from "./helpers.js";
+ export * from "./legacy.js";
++export { isTag } from "domhandler";
+ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";

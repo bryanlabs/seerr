@@ -232,6 +232,8 @@
       "flatted@3.3.3": "3.4.2",
       "follow-redirects@1.16.0": "1.16.2",
       "form-data@4.0.5": "4.0.6",
+      "cron-parser@4.9.0": "5.12.1",
+      "css-what@6.2.2": "8.1.0",
       "glob@10.5.0": "14.0.6",
       "glob@13.0.6": "14.0.6",
       "handlebars@4.7.8": "4.7.10",
@@ -273,6 +275,11 @@
       "nodemailer": "10.2.1",
       "domutils@3.2.2": "4.1.0",
       "parse5@7.3.0": "8.1.1"
+    },
+    "patchedDependencies": {
+      "node-schedule@2.1.1": "patches/node-schedule@2.1.1.patch",
+      "css-what@8.1.0": "patches/css-what@8.1.0.patch",
+      "domutils@4.1.0": "patches/domutils@4.1.0.patch"
     }
   },
   "scarfSettings": {
