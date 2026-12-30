@@ -323,7 +323,18 @@ class BookshelfAPI extends ServarrBase<{
         );
 
         if (response.data.id) {
-          logger.info('Bookshelf accepted request', { label: 'Bookshelf' });
+          logger.info('Bookshelf accepted request', {
+            label: 'Bookshelf',
+            bookId: response.data.id,
+          });
+          // Readarr's SearchForNewBook is only evaluated after an author scan
+          // event. A brand-new author added through this path can miss that
+          // event, leaving the request monitored with an empty queue. Trigger
+          // the explicit BookSearch command so every approved request starts
+          // a search regardless of whether the author scan ran.
+          if (options.searchNow ?? true) {
+            await this.searchBookCommand(response.data.id);
+          }
         } else {
           logger.error('Failed to add book to Bookshelf', {
             label: 'Bookshelf',
