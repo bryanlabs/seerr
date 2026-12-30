@@ -26,7 +26,7 @@ All custom work lives on `main`. None of it is upstreamed.
 - `server/lib/hardcoverWatchlistSync.ts` -- Syncs per-user Hardcover "Want to Read" shelf into Seerr requests every 60 seconds. Uses `hardcoverUsername` from user settings.
 
 ### Bookshelf integration (download automation)
-- `server/api/servarr/bookshelf.ts` -- HTTP client for Bookshelf (Readarr fork). Same pattern as `radarr.ts`/`sonarr.ts`.
+- `server/api/servarr/bookshelf.ts` -- HTTP client for Bookshelf (Readarr fork). Same pattern as `radarr.ts`/`sonarr.ts`. `addBook` explicitly queues a Bookshelf `BookSearch` command after a successful add (and for 409 duplicates when `searchNow` is true), because a brand-new author can miss Readarr's author-scan search event and otherwise leave an approved request monitored with an empty queue. Tests: `server/api/servarr/bookshelf.test.ts`.
 - `server/lib/settings/index.ts` -- `BookshelfSettings` interface with `mediaType: 'audiobook' | 'ebook'`. Supports separate audiobook and ebook Bookshelf instances.
 - `server/lib/bookshelfSync.ts` -- Polls Bookshelf every 5 minutes; promotes book Media records to AVAILABLE when `bookFileCount > 0`.
 - `server/routes/settings/bookshelf.ts` -- REST CRUD for Bookshelf configs at `/api/v1/settings/bookshelf`.
